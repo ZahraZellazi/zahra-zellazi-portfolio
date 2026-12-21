@@ -248,22 +248,42 @@ function CaseStudyCard({ project, isExpanded, onToggle }: CaseStudyCardProps) {
               )}
 
               <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
-                {/* 1. Problem */}
+                {/* 1. Context & Problem */}
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
                   <div className="flex items-center gap-2 font-tech text-[10px] tracking-[0.18em] text-[var(--accent)] uppercase">
                     <AlertCircle className="h-3.5 w-3.5" />
-                    01 · Problem Framing
+                    01 · Context &amp; Problem
                   </div>
                   <p className="mt-3.5 text-sm leading-[1.85] text-[var(--fg-soft)]">
                     {project.problem}
                   </p>
+                  <div className="mt-5 border-t border-[var(--border)] pt-4">
+                    <div className="flex items-center gap-2 font-tech text-[10px] tracking-[0.18em] text-[var(--accent)] uppercase">
+                      <Wrench className="h-3.5 w-3.5" />
+                      02 · My Contribution
+                    </div>
+                    <ul className="mt-3 space-y-2">
+                      {project.contribution.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-xs leading-[1.8] text-[var(--fg-soft)]"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                          />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
 
-                {/* 2. Architecture */}
+                {/* 2. Technical Approach */}
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
                   <div className="flex items-center gap-2 font-tech text-[10px] tracking-[0.18em] text-[var(--accent)] uppercase">
                     <Layers className="h-3.5 w-3.5" />
-                    02 · System Architecture
+                    03 · Technical Approach
                   </div>
                   <p className="mt-3.5 text-sm leading-[1.8] text-[var(--fg-muted)]">
                     {project.architecture.overview}
@@ -281,13 +301,27 @@ function CaseStudyCard({ project, isExpanded, onToggle }: CaseStudyCardProps) {
                       </li>
                     ))}
                   </ol>
+                  <ul className="mt-4 space-y-2 border-t border-[var(--border)] pt-4">
+                    {project.implementation.map((step) => (
+                      <li
+                        key={step}
+                        className="flex items-start gap-2.5 text-xs leading-[1.8] text-[var(--fg-soft)]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                        />
+                        {step}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                {/* 3. Technical Decisions */}
+                {/* 3. Important Engineering Decisions */}
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
                   <div className="flex items-center gap-2 font-tech text-[10px] tracking-[0.18em] text-[var(--accent-lavender)] uppercase">
                     <GitBranch className="h-3.5 w-3.5" />
-                    03 · Technical Decisions
+                    04 · Important Engineering Decisions
                   </div>
                   <div className="mt-4 space-y-4">
                     {project.technicalDecisions.map((item) => (
@@ -303,49 +337,26 @@ function CaseStudyCard({ project, isExpanded, onToggle }: CaseStudyCardProps) {
                   </div>
                 </div>
 
-                {/* 4. Implementation & 5. Outcomes */}
-                <div className="flex flex-col gap-6">
-                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
-                    <div className="flex items-center gap-2 font-tech text-[10px] tracking-[0.18em] text-[var(--accent)] uppercase">
-                      <Wrench className="h-3.5 w-3.5" />
-                      04 · Implementation
-                    </div>
-                    <ul className="mt-3.5 space-y-2.5">
-                      {project.implementation.map((step) => (
-                        <li
-                          key={step}
-                          className="flex items-start gap-2.5 text-xs leading-[1.8] text-[var(--fg-soft)]"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
-                          />
-                          {step}
-                        </li>
-                      ))}
-                    </ul>
+                {/* 4. Results & Lessons Learned */}
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
+                  <div className="flex items-center gap-2 font-tech text-[10px] tracking-[0.18em] text-[var(--status-ok)] uppercase">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    05 · Results &amp; Lessons Learned
                   </div>
-
-                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
-                    <div className="flex items-center gap-2 font-tech text-[10px] tracking-[0.18em] text-[var(--status-ok)] uppercase">
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      05 · Outcomes &amp; Takeaways
-                    </div>
-                    <ul className="mt-3.5 space-y-2.5">
-                      {project.outcomes.map((outcome) => (
-                        <li
-                          key={outcome}
-                          className="flex items-start gap-2.5 text-xs leading-[1.8] text-[var(--fg-soft)]"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-ok)]"
-                          />
-                          {outcome}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <ul className="mt-3.5 space-y-2.5">
+                    {project.outcomes.map((outcome) => (
+                      <li
+                        key={outcome}
+                        className="flex items-start gap-2.5 text-xs leading-[1.8] text-[var(--fg-soft)]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-ok)]"
+                        />
+                        {outcome}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </div>

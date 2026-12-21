@@ -95,30 +95,15 @@ export function BeyondChapter() {
               <div className="divide-y divide-[var(--border)]">
                 {LANGUAGES.map((lang) => (
                   <div key={lang.name} className="py-4 first:pt-0 last:pb-0">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-3">
                       <span className="text-sm font-semibold text-[var(--fg)]">
                         {lang.name}
                       </span>
-                      <div
-                        className="flex items-center gap-1"
-                        aria-label={`${lang.name}: ${lang.level}`}
-                      >
-                        {[1, 2, 3, 4, 5].map((bar) => (
-                          <span
-                            key={bar}
-                            className={`h-1.5 w-4 rounded-full transition-colors ${
-                              bar <= lang.bars
-                                ? "bg-[var(--accent)]"
-                                : "bg-[var(--border)]"
-                            }`}
-                          />
-                        ))}
-                      </div>
+                      <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg)]/60 px-2.5 py-0.5 font-tech text-[9px] text-[var(--accent-ice)]">
+                        {lang.level}
+                      </span>
                     </div>
-                    <p className="mt-1 font-tech text-[10px] text-[var(--accent-ice)]">
-                      {lang.level}
-                    </p>
-                    <p className="mt-1 text-xs text-[var(--fg-muted)]">
+                    <p className="mt-1.5 text-xs text-[var(--fg-muted)]">
                       {lang.proficiencyNote}
                     </p>
                   </div>

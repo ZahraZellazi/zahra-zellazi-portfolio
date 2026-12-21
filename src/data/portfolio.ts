@@ -59,6 +59,7 @@ export interface ProjectCaseStudy {
   diagramType: "copilot" | "lakehouse" | "recruitment" | "tactics" | "flight";
   confidentialityNote?: string;
   problem: string;
+  contribution: string[];
   architecture: {
     overview: string;
     layers: { name: string; detail: string }[];
@@ -80,7 +81,6 @@ export interface LanguageItem {
   name: string;
   level: string;
   proficiencyNote: string;
-  bars: number; // visual rhythm 1-5
 }
 
 export const SITE_CONFIG = {
@@ -331,6 +331,15 @@ export const LAB_DOMAINS: LabDomain[] = [
   },
 ];
 
+/**
+ * PENDING CONFIDENTIALITY REVIEW (NOT PUBLISHED IN UI):
+ * Previously documented LittleBig Connection internship benchmarks kept out of
+ * public rendering until employer confidentiality approval is confirmed:
+ * - CV Matcher determinism: 89.0% -> 97.5%
+ * - RFP evaluation: 85.4% -> 92.9%
+ * - Parsing latency: 22.84s -> 11.46s
+ */
+
 export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: "ai-sourcing-hub",
@@ -341,24 +350,29 @@ export const PROJECTS: ProjectCaseStudy[] = [
     year: "2026",
     domainIds: ["ai-llms", "cloud-mlops"],
     summary:
-      "An applied LLM workflow designed to evaluate candidate-to-brief alignment beyond brittle keyword overlap, focusing on structured extraction, semantic reasoning, and reproducible scoring behavior.",
+      "An applied LLM system evaluating candidate-to-brief alignment beyond brittle keyword overlap, engineered for structured extraction, semantic reasoning, lower parsing latency, and repeatable outputs.",
     stack: ["Azure OpenAI", "GPT-4.1", "Semantic Matching", "Structured Extraction", "LLM Evaluation"],
     diagramType: "copilot",
     confidentialityNote:
-      "Public summary only — proprietary prompts, datasets, internal schemas, and employer benchmarks are intentionally omitted.",
+      "Public conceptual summary — proprietary prompts, datasets, internal schemas, and benchmark figures remain withheld pending confidentiality approval.",
     problem:
-      "Traditional keyword-based matching misses contextual equivalence between roles and profiles, while unconstrained LLM scoring introduces variance across identical runs—making results difficult to trust, debug, or compare consistently.",
+      "Keyword-based matching misses contextual equivalence between candidate profiles and mission briefs (for example, adjacent technologies or bilingual vocabulary), while unconstrained LLM scoring produces run-to-run variance and slow document parsing—reducing trust in production workflows.",
+    contribution: [
+      "Redesigned the extraction and matching workflow to separate schema-bound parsing from semantic evaluation.",
+      "Built structured evaluation routines spanning edge-case profiles to track determinism, alignment quality, and parsing latency.",
+      "Refined prompt structure and orchestration steps on Azure OpenAI (GPT-4.1) to make outputs more consistent, traceable, and faster to process.",
+    ],
     architecture: {
       overview:
-        "A staged extraction-and-evaluation pipeline separates deterministic parsing from semantic assessment, keeping every intermediate artifact inspectable.",
+        "A staged extraction-and-evaluation pipeline separates deterministic parsing from semantic assessment so every intermediate artifact stays inspectable and independently testable.",
       layers: [
         {
           name: "Document & Brief Normalization",
-          detail: "Converts heterogeneous CV and mission-brief inputs into clean, structured representations with explicit required fields.",
+          detail: "Transforms heterogeneous CV and mission-brief inputs into clean, normalized structures with explicit required fields.",
         },
         {
           name: "Structured Extraction (GPT-4.1)",
-          detail: "Uses constrained schemas to isolate competencies, experience domains, languages, and contextual evidence without free-form drift.",
+          detail: "Uses constrained schemas to isolate competencies, experience domains, languages, and supporting evidence without free-form drift.",
         },
         {
           name: "Semantic Matching Layer",
@@ -366,36 +380,36 @@ export const PROJECTS: ProjectCaseStudy[] = [
         },
         {
           name: "Reliability & Evaluation Harness",
-          detail: "Tests prompt variations, edge-case profiles, and repeated executions to measure stability, consistency, and failure modes.",
+          detail: "Runs repeated executions and diverse edge-case profiles to catch variance, regressions, and vocabulary traps before shipping changes.",
         },
       ],
     },
     technicalDecisions: [
       {
-        decision: "Decoupling extraction from scoring",
+        decision: "Decoupling factual extraction from evaluative scoring",
         rationale:
-          "Separating factual structuring from evaluative reasoning reduces cascading hallucinations and lets each stage be audited and tuned independently.",
+          "Separating structured parsing from matching logic prevents cascading errors and allows extraction accuracy, latency, and rubric calibration to be improved independently.",
       },
       {
         decision: "Prioritizing determinism over expressive prose",
         rationale:
-          "Controlled generation settings and explicit rubric criteria help reduce run-to-run variance on repeated inputs.",
+          "Tight output schemas and explicit evaluation criteria noticeably reduce run-to-run variance on identical inputs.",
       },
       {
-        decision: "Systematic test-set evaluation",
+        decision: "Adversarial and edge-case evaluation sets",
         rationale:
-          "Evaluating across diverse archetypes—adjacent profiles, vocabulary mismatches, and off-topic cases—reveals blind spots that happy-path testing hides.",
+          "Testing adjacent roles, dense jargon, keyword traps, and off-topic CVs surfaces blind spots that simple happy-path checks miss.",
       },
     ],
     implementation: [
-      "Designed modular prompt templates and strict structured output schemas using Azure OpenAI (GPT-4.1).",
-      "Built semantic alignment stages grounded in extracted evidence to improve traceability of matching explanations.",
-      "Constructed repeatable evaluation workflows comparing variance, edge-case robustness, and rubric adherence across iterations.",
+      "Authored modular prompt templates and strict structured output schemas on Azure OpenAI (GPT-4.1).",
+      "Streamlined parsing and extraction steps to eliminate redundant processing overhead.",
+      "Built repeatable evaluation runs comparing determinism, matching rubric adherence, and latency across iterations.",
     ],
     outcomes: [
-      "Established a clearer, auditable separation between structured extraction and matching logic.",
-      "Improved engineering visibility into where and why LLM-driven matching behaves inconsistently.",
-      "Created a disciplined foundation for iterating on prompts and scoring criteria without losing comparability.",
+      "Achieved measurably higher run-to-run determinism across repeated CV-matching executions (exact internal benchmark withheld pending confidentiality review).",
+      "Strengthened requirement-matching quality on RFP-style evaluations and reduced document parsing latency through streamlined extraction steps.",
+      "Lesson learned: in production LLM engineering, evaluation discipline and schema design drive reliability far more than prompt wording tweaks alone.",
     ],
   },
   {
@@ -407,32 +421,37 @@ export const PROJECTS: ProjectCaseStudy[] = [
     year: "2026",
     domainIds: ["data-engineering", "cloud-mlops"],
     summary:
-      "A unified lakehouse architecture consolidating relational and document-oriented operational sources into clean, layered Delta tables ready for analytics and downstream AI consumption.",
+      "A unified lakehouse architecture consolidating relational (MySQL) and document (MongoDB) operational sources into clean, layered Delta tables ready for analytics and downstream AI workloads.",
     stack: ["Azure Databricks", "PySpark", "SQL", "dbt", "MySQL", "MongoDB", "Delta Lake"],
     diagramType: "lakehouse",
     confidentialityNote:
-      "Architecture described at a conceptual level to respect internal data models and employer confidentiality.",
+      "Conceptual architecture summary — internal schemas, table names, and operational volumes are intentionally omitted.",
     problem:
-      "Operational data fragmented across relational databases (MySQL) and document stores (MongoDB) creates schema drift, duplicated transformation logic, and friction when analytics or AI teams need a single trustworthy view.",
+      "Operational data split across relational databases (MySQL) and semi-structured document stores (MongoDB) creates schema drift, duplicated logic, and high friction whenever analytics or AI teams need a single consistent view.",
+    contribution: [
+      "Designed and implemented incremental ingestion flows bridging relational and NoSQL sources into Azure Databricks.",
+      "Structured layered Delta Lake tables separating raw historical retention from conformed, analytics-ready datasets.",
+      "Built modular SQL transformation models in dbt to standardize business logic and document data lineage.",
+    ],
     architecture: {
       overview:
-        "A layered medallion pattern unifies heterogeneous sources inside Azure Databricks with Delta Lake providing ACID reliability and dbt structuring analytics-ready models.",
+        "A medallion lakehouse pattern unifies heterogeneous sources inside Azure Databricks, combining Delta Lake ACID reliability with PySpark distributed processing and dbt SQL modeling.",
       layers: [
         {
           name: "Heterogeneous Source Connectors",
-          detail: "Ingests structured relational entities from MySQL alongside semi-structured JSON-like documents from MongoDB.",
+          detail: "Ingests structured relational entities from MySQL alongside nested, semi-structured documents from MongoDB.",
         },
         {
           name: "Bronze — Raw Lakehouse Layer",
-          detail: "Persists traceable, append-oriented raw records in Delta Lake to preserve historical state and enable replay.",
+          detail: "Persists traceable raw records in Delta Lake to preserve historical state and enable safe reprocessing.",
         },
         {
           name: "Silver — Conformed PySpark Layer",
-          detail: "Standardizes schemas, flattens nested documents, deduplicates records, and applies incremental merge logic.",
+          detail: "Normalizes schemas, flattens nested documents, deduplicates records, and applies incremental merge logic.",
         },
         {
           name: "Gold — dbt & SQL Serving Layer",
-          detail: "Produces curated business-level marts and tested SQL models aligned with downstream reporting and AI workflows.",
+          detail: "Produces curated, tested analytical models aligned with downstream reporting and AI consumption.",
         },
       ],
     },
@@ -445,23 +464,23 @@ export const PROJECTS: ProjectCaseStudy[] = [
       {
         decision: "Splitting PySpark ingestion from dbt modeling",
         rationale:
-          "PySpark excels at distributed ingestion and nested document handling, while dbt brings versioned, testable SQL ergonomics to analytical transformations.",
+          "PySpark handles distributed ingestion and nested document normalization well, while dbt brings versioned, testable SQL ergonomics to serving models.",
       },
       {
-        decision: "Incremental processing patterns",
+        decision: "Incremental and idempotent pipeline design",
         rationale:
-          "Designing pipelines for incremental updates keeps reprocessing controllable and reduces unnecessary compute overhead as data grows.",
+          "Designing for incremental updates keeps reprocessing controllable and prevents duplicate state during retries.",
       },
     ],
     implementation: [
-      "Built PySpark ingestion and normalization pipelines across MySQL and MongoDB sources on Azure Databricks.",
-      "Implemented layered Delta Lake storage separating raw fidelity from conformed and analytics-ready tables.",
-      "Authored modular SQL transformation models managed through dbt with clear lineage and data quality checks.",
+      "Implemented PySpark pipelines ingesting and flattening MySQL and MongoDB sources on Azure Databricks.",
+      "Modeled Bronze, Silver, and Gold Delta tables enforcing clear ownership between raw capture and business transformations.",
+      "Created reusable dbt SQL models with explicit lineage and data-quality checks.",
     ],
     outcomes: [
-      "Consolidated relational and document data under a single coherent lakehouse pattern.",
-      "Improved maintainability through clear separation of raw ingestion, standardization, and serving models.",
-      "Prepared clean, reusable data foundations capable of supporting both BI reporting and future AI pipelines.",
+      "Unified relational and document operational sources under one maintainable, auditable medallion pattern.",
+      "Eliminated ad-hoc cross-source joining by delivering conformed, reusable Delta tables ready for BI and future AI pipelines.",
+      "Lesson learned: clear contract boundaries between PySpark ingestion and dbt modeling dramatically simplify debugging and schema changes.",
     ],
   },
   {
@@ -473,60 +492,65 @@ export const PROJECTS: ProjectCaseStudy[] = [
     year: "2025",
     domainIds: ["ai-llms", "machine-learning"],
     summary:
-      "A multi-modal recruitment assistant prototype linking document parsing, semantic vector search, retrieval-augmented generation with Llama 3, and vision-based candidate analysis components.",
+      "A multi-modal recruitment assistant prototype connecting OCR document parsing, dense semantic retrieval with FAISS, grounded generation using Llama 3 RAG, and a YOLOv8 computer vision track.",
     stack: ["OCR", "Sentence Transformers", "FAISS", "RAG", "Llama 3", "YOLOv8"],
     diagramType: "recruitment",
     problem:
-      "Screening and interview preparation span unstructured documents, semantic context, and visual cues—normally split across disconnected tools that require repetitive manual review.",
+      "Candidate screening and interview preparation span unstructured resumes, semantic role context, and visual inputs—typically fragmented across disconnected tools that slow down consistent review.",
+    contribution: [
+      "Built the document ingestion path using OCR to extract clean text from formatted and scanned CV files.",
+      "Implemented dense embedding generation and local vector search using Sentence Transformers and FAISS.",
+      "Integrated retrieved context chunks into a Llama 3 RAG workflow and prototyped the companion YOLOv8 computer vision module.",
+    ],
     architecture: {
       overview:
-        "A modular multi-modal pipeline ingests unstructured resumes, indexes semantic representations for retrieval, grounds Llama 3 generation via RAG, and explores visual detection with YOLOv8.",
+        "A modular multi-modal architecture parses unstructured resumes, indexes semantic representations for retrieval, grounds Llama 3 outputs via RAG, and isolates visual detection in a parallel module.",
       layers: [
         {
           name: "Document Extraction (OCR)",
-          detail: "Extracts readable text from scanned or formatted PDFs and document images into normalized text segments.",
+          detail: "Extracts usable text from heterogeneous PDFs and document images into normalized text segments.",
         },
         {
           name: "Embedding & Vector Index",
-          detail: "Encodes profiles and role descriptions with Sentence Transformers and stores vectors inside FAISS for fast similarity search.",
+          detail: "Encodes profiles and job requirements with Sentence Transformers and indexes dense vectors in FAISS for fast similarity lookup.",
         },
         {
           name: "RAG Orchestration (Llama 3)",
-          detail: "Retrieves top relevant context chunks before prompting Llama 3 to generate grounded summaries and interview support prompts.",
+          detail: "Retrieves top relevant passages before prompting Llama 3 to produce grounded summaries and interview support prompts.",
         },
         {
           name: "Computer Vision Module (YOLOv8)",
-          detail: "Explores object detection pipelines in parallel to prototype multimodal assessment workflows.",
+          detail: "Runs object detection independently to explore multimodal assessment workflows.",
         },
       ],
     },
     technicalDecisions: [
       {
-        decision: "Dense embeddings with FAISS instead of pure lexical search",
+        decision: "Dense embeddings with FAISS instead of pure keyword matching",
         rationale:
-          "Compact local vector indexing enables fast semantic similarity queries over Sentence Transformer representations with minimal infrastructure overhead.",
+          "Local vector indexing supports fast semantic similarity queries across paraphrased skills and roles with minimal infrastructure overhead.",
       },
       {
-        decision: "Open-weights Llama 3 inside a RAG loop",
+        decision: "Open-weights Llama 3 inside a grounded RAG loop",
         rationale:
-          "Grounding an open-weights model in retrieved document passages improves transparency and keeps prototyping flexible.",
+          "Supplying retrieved source context keeps generation transparent, inspectable, and adaptable for local experimentation.",
       },
       {
-        decision: "Modular subsystem boundaries",
+        decision: "Clear subsystem isolation",
         rationale:
-          "Keeping OCR, retrieval, generation, and YOLOv8 vision isolated allows independent experimentation and clearer debugging.",
+          "Decoupling OCR, retrieval, RAG generation, and YOLOv8 vision enables independent evaluation and safer iteration.",
       },
     ],
     implementation: [
-      "Integrated OCR preprocessing to extract text from heterogeneous CV layouts.",
-      "Generated dense embeddings using Sentence Transformers and indexed them with FAISS for similarity retrieval.",
-      "Connected retrieved context chunks to Llama 3 in a RAG workflow supporting structured Q&A and preparation.",
-      "Prototyped a YOLOv8 computer vision pipeline as a complementary multimodal track.",
+      "Integrated OCR preprocessing to handle diverse CV layouts before chunking and normalization.",
+      "Generated dense embeddings with Sentence Transformers and stored them in a FAISS similarity index.",
+      "Connected retrieval outputs to Llama 3 prompts for grounded Q&A and structured interview support.",
+      "Prototyped a parallel YOLOv8 detection track to evaluate multimodal integration requirements.",
     ],
     outcomes: [
-      "Demonstrated how OCR, vector search, local RAG, and computer vision can coexist in one modular architecture.",
-      "Deepened hands-on understanding of retrieval quality, chunking trade-offs, and multi-modal integration challenges.",
-      "Served as a strong engineering sandbox for bridging classical NLP/CV components with modern LLM pipelines.",
+      "Delivered a functional end-to-end prototype unifying OCR, semantic retrieval, local RAG, and computer vision in one modular codebase.",
+      "Demonstrated clear traceability from generated responses back to retrieved CV fragments.",
+      "Lesson learned: upstream OCR cleanliness and chunking boundaries have more impact on RAG quality than swapping downstream language models.",
     ],
   },
   {
@@ -538,53 +562,59 @@ export const PROJECTS: ProjectCaseStudy[] = [
     year: "2025",
     domainIds: ["machine-learning"],
     summary:
-      "A computer vision initiative focused on analyzing video footage and automating structured event/entity tagging to reduce manual review friction in tactical analysis.",
+      "A computer vision initiative automating frame sampling, visual detection, and structured sequence tagging so analysts can navigate long tactical recordings more efficiently.",
     stack: ["Computer Vision", "Video Analysis", "Automated Tagging", "Python", "OpenCV"],
     diagramType: "tactics",
     problem:
-      "Manual tagging of long video recordings is slow, repetitive, and prone to inconsistency—limiting how quickly analysts can navigate key sequences and extract structured insight.",
+      "Manually tagging long video footage is time-consuming, repetitive, and inconsistent—slowing down how quickly analysts locate key events and review tactical sequences.",
+    contribution: [
+      "Built the video ingestion and frame-sampling pipeline to prepare recorded footage for visual analysis.",
+      "Applied computer vision detection routines to surface entities and visual signals across sequential frames.",
+      "Structured automated tagging outputs so analysts can review and jump directly to flagged moments.",
+    ],
     architecture: {
       overview:
-        "A frame-level processing workflow breaks raw video into sampled sequences, extracts visual detections and temporal cues, and emits structured tags for review.",
+        "A frame-level pipeline converts raw video streams into sampled frame sequences, extracts visual detections across time, and outputs structured, reviewable timeline tags.",
       layers: [
         {
           name: "Video Ingestion & Frame Sampling",
-          detail: "Loads recorded sequences and samples frames systematically to balance temporal coverage with compute efficiency.",
+          detail: "Loads video sequences and samples frames systematically to balance temporal coverage with compute budget.",
         },
         {
           name: "Visual Perception Pipeline",
-          detail: "Processes frames using computer vision techniques to detect relevant visual patterns, entities, and regions of interest.",
+          detail: "Detects relevant visual entities, patterns, and regions of interest across sampled frames.",
         },
         {
           name: "Temporal Aggregation & Tagging",
-          detail: "Groups frame-level observations across time windows to generate meaningful, reviewable sequence tags.",
+          detail: "Combines consecutive frame-level signals into coherent, reviewable sequence tags.",
         },
         {
-          name: "Structured Output Interface",
-          detail: "Exposes annotated timelines and tagged summaries so human analysts can jump directly to relevant moments.",
+          name: "Structured Output Timeline",
+          detail: "Organizes tagged segments into navigable timelines designed to assist human review.",
         },
       ],
     },
     technicalDecisions: [
       {
-        decision: "Sampling strategy balanced against compute cost",
+        decision: "Adaptive frame sampling over exhaustive frame processing",
         rationale:
-          "Processing every single raw frame is rarely necessary for high-level tagging; adaptive sampling speeds iteration while preserving key sequence transitions.",
+          "Sampling preserves meaningful tactical transitions while keeping experimentation and inference fast enough for practical iteration.",
       },
       {
-        decision: "Human-in-the-loop framing",
+        decision: "Human-in-the-loop analyst assistance",
         rationale:
-          "Positioning automated tagging as analyst assistance rather than blind automation ensures tactical nuance stays verifiable.",
+          "Framing tags as verifiable suggestions rather than fully autonomous labels keeps subtle tactical context under expert control.",
       },
     ],
     implementation: [
-      "Built video ingestion and frame extraction pipelines for structured sequence inspection.",
-      "Applied computer vision processing to identify visual signals across sequential footage.",
-      "Structured automated tagging outputs to streamline navigation and downstream tactical review.",
+      "Built Python and OpenCV pipelines for video loading, frame extraction, and sequential inspection.",
+      "Processed sampled frames to extract structured visual observations across tactical clips.",
+      "Formatted outputs as time-aligned tags to streamline review workflows.",
     ],
     outcomes: [
-      "Created a structured blueprint turning unstructured video streams into navigable, tagged segments.",
-      "Strengthened practical experience with video processing pipelines, frame sampling trade-offs, and visual data preparation.",
+      "Established a working pipeline converting unstructured video streams into structured, navigable tagged segments.",
+      "Reduced manual sequence-scanning effort during exploratory analysis of recorded clips.",
+      "Lesson learned: temporal smoothing across neighboring frames is critical to avoid noisy flicker in automated video tags.",
     ],
   },
   {
@@ -596,60 +626,66 @@ export const PROJECTS: ProjectCaseStudy[] = [
     year: "2025",
     domainIds: ["machine-learning", "data-engineering"],
     summary:
-      "A data science study conducted in an airport ground-handling context, combining exploratory analysis with complementary classification and regression models to understand and predict flight delays.",
+      "A data science study in an airport ground-handling context pairing exploratory analysis with complementary classification (delay risk) and regression (delay duration) models.",
     stack: ["Python", "Scikit-learn", "Classification", "Regression", "EDA", "Pandas"],
     diagramType: "flight",
     confidentialityNote:
       "Presented without proprietary airline datasets, operational schedules, or confidential internal figures.",
     problem:
-      "Flight delays cascade across ground-handling schedules, crew allocation, and gate turnover. Understanding both whether a delay is likely and how long it might last requires distinct modeling lenses.",
+      "Flight delays propagate across ground-handling schedules, equipment allocation, and turnaround windows. Anticipating both whether a delay will occur and its likely duration requires distinct modeling objectives.",
+    contribution: [
+      "Cleaned operational flight records and performed exploratory analysis to identify delay skew, seasonality, and turnaround patterns.",
+      "Engineered strictly pre-flight temporal and contextual features designed to prevent post-departure target leakage.",
+      "Trained, evaluated, and compared supervised classification and regression models for delay occurrence and duration.",
+    ],
     architecture: {
       overview:
-        "A two-track modeling pipeline transforms cleaned operational records into engineered temporal and contextual features feeding both classification and regression estimators.",
+        "A dual-track supervised pipeline transforms cleaned operational tables into leak-free pre-flight features feeding parallel classification and regression estimators.",
       layers: [
         {
           name: "Data Cleaning & Integration",
-          detail: "Handles missing operational values, inconsistent timestamps, and categorical encoding across flight attributes.",
+          detail: "Resolves missing values, inconsistent timestamps, and categorical encodings across operational attributes.",
         },
         {
           name: "Exploratory Delay Analysis",
-          detail: "Examines delay distributions, temporal seasonality, turnaround patterns, and influential contributing factors.",
+          detail: "Profiles delay frequency, heavy-tailed duration skew, temporal seasonality, and influential operational factors.",
         },
         {
-          name: "Feature Engineering",
-          detail: "Constructs calendar, route, and schedule-context features while carefully avoiding post-departure target leakage.",
+          name: "Leak-Free Feature Engineering",
+          detail: "Builds calendar, route, and schedule-context features strictly available before departure.",
         },
         {
           name: "Dual Modeling Track",
-          detail: "Pairs classification (delay occurrence / severity) with regression (estimated delay duration) for complementary decision insight.",
+          detail: "Pairs classification (delay risk flag) with regression (estimated delay duration) for fuller operational context.",
         },
       ],
     },
     technicalDecisions: [
       {
-        decision: "Combining classification and regression rather than choosing one",
+        decision: "Pairing classification and regression instead of a single model",
         rationale:
-          "Operational teams benefit both from early risk flags (classification) and magnitude estimates (regression) when planning ground resources.",
+          "Ground-handling planners need both early binary/severity risk signals and estimated duration ranges to prioritize resources.",
       },
       {
-        decision: "Strict temporal feature hygiene",
+        decision: "Strict temporal leakage prevention",
         rationale:
-          "Preventing data leakage from variables only known after departure ensures evaluation mirrors real pre-flight conditions.",
+          "Excluding variables only known after departure ensures validation reflects true pre-flight forecasting conditions.",
       },
       {
-        decision: "Interpretable baseline-first experimentation",
+        decision: "Baseline-first error analysis",
         rationale:
-          "Establishing clean baselines and analyzing error distributions clarifies which features genuinely drive delay behavior before adding complexity.",
+          "Inspecting residuals and class imbalance on clean baselines reveals which features genuinely carry signal before tuning complex models.",
       },
     ],
     implementation: [
-      "Conducted thorough exploratory data analysis to characterize delay frequency, skew, and temporal dependencies.",
-      "Engineered clean pre-flight features and split strategies guarding against leakage.",
-      "Trained and compared supervised classification and regression pipelines to evaluate predictive behavior across delay regimes.",
+      "Conducted comprehensive EDA using Pandas to examine delay distributions and temporal dependencies.",
+      "Built preprocessing and split pipelines separating training and validation without leaking future state.",
+      "Evaluated classification and regression estimators across skewed delay regimes to understand trade-offs.",
     ],
     outcomes: [
-      "Delivered a structured analytical framework for examining operational flight delays from both likelihood and duration angles.",
-      "Highlighted key feature preparation and evaluation pitfalls inherent to skewed real-world transportation datasets.",
+      "Delivered a structured, leak-free modeling workflow framing flight delays through both likelihood and duration lenses.",
+      "Clarified operational drivers and data-quality constraints shaping predictability in ground-handling operations.",
+      "Lesson learned: in skewed real-world operations data, guarding against target leakage and choosing imbalance-aware evaluation matters more than chasing complex models.",
     ],
   },
 ];
@@ -681,21 +717,18 @@ export const CERTIFICATIONS: Certification[] = [
 export const LANGUAGES: LanguageItem[] = [
   {
     name: "French",
-    level: "Fluent / Academic & Professional",
-    proficiencyNote: "Working and academic engineering language.",
-    bars: 5,
+    level: "Professional",
+    proficiencyNote: "Academic and professional engineering language.",
   },
   {
     name: "English",
-    level: "Professional Working",
+    level: "Professional (B2+)",
     proficiencyNote: "Technical writing, research, and engineering collaboration.",
-    bars: 4,
   },
   {
     name: "Portuguese",
-    level: "A1 — Beginner",
-    proficiencyNote: "Actively learning foundational vocabulary and conversation.",
-    bars: 1,
+    level: "A1, Beginner",
+    proficiencyNote: "Foundational vocabulary and basic conversation.",
   },
 ];
 
@@ -709,36 +742,36 @@ export const TECHNICAL_INTERESTS = [
 ];
 
 /**
- * Contact links — intentionally null by default so no placeholder URLs masquerade
- * as working links. Populate with your real public details before deploying.
+ * Contact links — GitHub and LinkedIn are verified public profiles.
+ * Email and CV stay null until real public details and a PDF are provided.
  */
 export const CONTACT_LINKS: ContactLink[] = [
   {
-    id: "email",
-    label: "Email",
-    handle: "Not configured yet",
-    href: null,
-    note: "Add your mailto: address in src/data/portfolio.ts",
-  },
-  {
     id: "linkedin",
     label: "LinkedIn",
-    handle: "Not configured yet",
-    href: null,
-    note: "Add your public LinkedIn profile URL in src/data/portfolio.ts",
+    handle: "in/zellazi-zahra",
+    href: "https://www.linkedin.com/in/zellazi-zahra/",
+    note: "Professional profile and direct messaging.",
   },
   {
     id: "github",
     label: "GitHub",
-    handle: "Not configured yet",
+    handle: "@ZahraZellazi",
+    href: "https://github.com/ZahraZellazi",
+    note: "Public repositories and code.",
+  },
+  {
+    id: "email",
+    label: "Email",
+    handle: "Not published yet",
     href: null,
-    note: "Add your public GitHub profile URL in src/data/portfolio.ts",
+    note: "Add a public mailto: address when ready.",
   },
   {
     id: "cv",
     label: "Curriculum Vitae",
-    handle: "PDF not attached yet",
+    handle: "Available on request",
     href: null,
-    note: "Place a public PDF in public/ and set href to /your-cv.pdf",
+    note: "Public PDF not attached yet.",
   },
 ];

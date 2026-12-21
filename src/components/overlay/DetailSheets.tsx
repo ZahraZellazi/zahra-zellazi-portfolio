@@ -137,7 +137,7 @@ export function DetailSheets({
                   <section>
                     <h3 className="flex items-center gap-2 font-tech text-[10px] tracking-[0.18em] text-[#9ecaff] uppercase">
                       <AlertCircle className="h-3.5 w-3.5" />
-                      01 · Problem
+                      01 · Context &amp; Problem
                     </h3>
                     <p className="mt-2.5 text-sm leading-[1.85] text-[#dceaff]">
                       {project.problem}
@@ -146,8 +146,23 @@ export function DetailSheets({
 
                   <section>
                     <h3 className="flex items-center gap-2 font-tech text-[10px] tracking-[0.18em] text-[#9ecaff] uppercase">
+                      <Wrench className="h-3.5 w-3.5" />
+                      02 · My Contribution
+                    </h3>
+                    <ul className="mt-2.5 space-y-2">
+                      {project.contribution.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5 text-xs leading-[1.8] text-[#dceaff]">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7ab4ff]" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+
+                  <section>
+                    <h3 className="flex items-center gap-2 font-tech text-[10px] tracking-[0.18em] text-[#9ecaff] uppercase">
                       <Layers className="h-3.5 w-3.5" />
-                      02 · Architecture
+                      03 · Technical Approach
                     </h3>
                     <p className="mt-2 text-xs leading-[1.8] text-[#b8cbe6]">
                       {project.architecture.overview}
@@ -161,12 +176,20 @@ export function DetailSheets({
                         </li>
                       ))}
                     </ol>
+                    <ul className="mt-4 space-y-2 border-t border-white/10 pt-4">
+                      {project.implementation.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5 text-xs leading-[1.8] text-[#c2d4ed]">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9ecaff]/75" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
                   </section>
 
                   <section>
                     <h3 className="flex items-center gap-2 font-tech text-[10px] tracking-[0.18em] text-[#c4bef7] uppercase">
                       <GitBranch className="h-3.5 w-3.5" />
-                      03 · Technical Decisions
+                      04 · Important Engineering Decisions
                     </h3>
                     <div className="mt-3 space-y-3.5">
                       {project.technicalDecisions.map((d) => (
@@ -179,24 +202,9 @@ export function DetailSheets({
                   </section>
 
                   <section>
-                    <h3 className="flex items-center gap-2 font-tech text-[10px] tracking-[0.18em] text-[#9ecaff] uppercase">
-                      <Wrench className="h-3.5 w-3.5" />
-                      04 · Implementation
-                    </h3>
-                    <ul className="mt-2.5 space-y-2">
-                      {project.implementation.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5 text-xs leading-[1.8] text-[#dceaff]">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7ab4ff]" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-
-                  <section>
                     <h3 className="flex items-center gap-2 font-tech text-[10px] tracking-[0.18em] text-[#79d2b0] uppercase">
                       <CheckCircle2 className="h-3.5 w-3.5" />
-                      05 · Outcomes &amp; Takeaways
+                      05 · Results &amp; Lessons Learned
                     </h3>
                     <ul className="mt-2.5 space-y-2">
                       {project.outcomes.map((item) => (

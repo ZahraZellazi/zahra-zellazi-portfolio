@@ -88,6 +88,11 @@ export function ConnectChapter() {
                     href={link.href}
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
+                    aria-label={
+                      isExternal
+                        ? `${link.label}: ${link.handle} (opens in a new tab)`
+                        : `${link.label}: ${link.handle}`
+                    }
                     className="glass-panel group flex h-full flex-col justify-between rounded-2xl p-6 transition-all hover:border-[var(--accent)] hover:bg-[var(--surface-hover)]"
                   >
                     <div className="flex items-center justify-between">

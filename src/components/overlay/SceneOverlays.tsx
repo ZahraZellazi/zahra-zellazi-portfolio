@@ -437,7 +437,7 @@ export function SceneOverlays({
               </div>
 
               {/* Honest Contact Actions */}
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
                 {CONTACT_LINKS.map((link) => {
                   const Icon = LINK_ICONS[link.id];
                   if (link.href) {
@@ -448,13 +448,23 @@ export function SceneOverlays({
                         href={link.href}
                         target={ext ? "_blank" : undefined}
                         rel={ext ? "noopener noreferrer" : undefined}
-                        className="flex items-center justify-between rounded-xl border border-[#0b1830]/18 bg-[#0b1830] px-4 py-3.5 text-white transition-transform hover:-translate-y-0.5"
+                        aria-label={
+                          ext
+                            ? `${link.label}: ${link.handle} (opens in a new tab)`
+                            : `${link.label}: ${link.handle}`
+                        }
+                        className="group flex items-center justify-between gap-2 rounded-xl border border-[#0b1830]/18 bg-[#0b1830] px-3.5 py-2.5 text-white transition-all hover:-translate-y-0.5 hover:bg-[#162d54] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e52a8] sm:px-4 sm:py-3"
                       >
-                        <span className="flex items-center gap-2 text-xs font-semibold">
-                          <Icon className="h-4 w-4" />
-                          {link.label}
-                        </span>
-                        <ArrowUpRight className="h-3.5 w-3.5 opacity-80" />
+                        <div className="min-w-0">
+                          <p className="flex items-center gap-1.5 text-xs font-semibold sm:gap-2">
+                            <Icon className="h-3.5 w-3.5 shrink-0 text-[#9ecaff]" />
+                            <span className="truncate">{link.label}</span>
+                          </p>
+                          <p className="font-tech mt-0.5 truncate text-[9px] text-[#c2d4ed]">
+                            {link.handle}
+                          </p>
+                        </div>
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-80 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </a>
                     );
                   }
@@ -462,26 +472,25 @@ export function SceneOverlays({
                     <div
                       key={link.id}
                       aria-disabled="true"
-                      className="flex items-center justify-between rounded-xl border border-dashed border-[#0b1830]/22 bg-white/58 px-4 py-3 backdrop-blur-sm"
+                      className="flex items-center justify-between gap-2 rounded-xl border border-dashed border-[#0b1830]/22 bg-white/58 px-3.5 py-2.5 backdrop-blur-sm sm:px-4 sm:py-3"
                     >
-                      <div>
+                      <div className="min-w-0">
                         <p className="flex items-center gap-1.5 text-xs font-semibold text-[#1b335c]">
-                          <Icon className="h-3.5 w-3.5" />
-                          {link.label}
+                          <Icon className="h-3.5 w-3.5 shrink-0" />
+                          <span className="truncate">{link.label}</span>
                         </p>
-                        <p className="font-tech mt-0.5 text-[8px] text-[#4c648a]">
-                          Not configured yet
+                        <p className="font-tech mt-0.5 truncate text-[9px] text-[#4c648a]">
+                          {link.handle}
                         </p>
                       </div>
-                      <MinusCircle className="h-3.5 w-3.5 text-[#5b7499]" />
+                      <MinusCircle className="h-3.5 w-3.5 shrink-0 text-[#5b7499]" />
                     </div>
                   );
                 })}
               </div>
 
-              <p className="text-center font-tech text-[9px] tracking-[0.12em] text-[#465f85]">
-                © {new Date().getFullYear()} {SITE_CONFIG.name} · Configure public links in{" "}
-                <code>src/data/portfolio.ts</code>
+              <p className="text-center font-tech text-[9px] tracking-[0.14em] text-[#465f85] uppercase">
+                © {new Date().getFullYear()} {SITE_CONFIG.name} · {SITE_CONFIG.concept}
               </p>
             </div>
           </motion.div>
