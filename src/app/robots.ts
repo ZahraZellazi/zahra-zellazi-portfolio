@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_CONFIG } from "@/data/portfolio";
+import { SITE_INFO } from "@/data/portfolio";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -7,8 +7,8 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    ...(SITE_CONFIG.seo.siteUrl
-      ? { sitemap: `${SITE_CONFIG.seo.siteUrl}/sitemap.xml` }
+    ...(SITE_INFO.seo.siteUrl
+      ? { sitemap: `${SITE_INFO.seo.siteUrl}/sitemap.xml` }
       : {}),
   };
 }

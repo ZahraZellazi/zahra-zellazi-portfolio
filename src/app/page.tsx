@@ -1,5 +1,5 @@
-import { ObservatoryExperience } from "@/components/ObservatoryExperience";
+import { ImmersivePortfolio } from "@/components/ImmersivePortfolio";
 
 export default function HomePage() {
-  return <ObservatoryExperience />;
+  return <ImmersivePortfolio />;
 }

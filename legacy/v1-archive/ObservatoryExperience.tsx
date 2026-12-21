@@ -35,7 +35,7 @@ export function ObservatoryExperience() {
   );
 
   const [activeSceneId, setActiveSceneId] = useState<WorldSceneId>("enter");
-  const [tone, setTone] = useState<"light" | "dark">("light");
+  const [tone, setTone] = useState<"light" | "dark">("dark");
   const [uiProgress, setUiProgress] = useState(0);
   const [activeMilestoneIdx, setActiveMilestoneIdx] = useState(3);
   const [activeDomainId, setActiveDomainId] = useState<LabDomainId>("ai-llms");
@@ -45,7 +45,6 @@ export function ObservatoryExperience() {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [selectedMilestoneId, setSelectedMilestoneId] = useState<string | null>(null);
 
-  // Sync reduced motion preference
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReducedMotion(mq.matches);
@@ -54,7 +53,6 @@ export function ObservatoryExperience() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  // Gentle global pointer tracking for camera parallax
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
       pointerRef.current.x = (e.clientX / window.innerWidth - 0.5) * 2;
@@ -64,7 +62,6 @@ export function ObservatoryExperience() {
     return () => window.removeEventListener("pointermove", onMove);
   }, []);
 
-  // Master GSAP ScrollTrigger driving the persistent 3D world spline
   useEffect(() => {
     const track = scrollTrackRef.current;
     if (!track) return;
@@ -91,7 +88,6 @@ export function ObservatoryExperience() {
           setTone(scene.tone);
         }
 
-        // Update closest milestone while inside Journey zone
         if (scene.id === "journey") {
           let bestIdx = 0;
           let bestDist = Infinity;
@@ -108,8 +104,7 @@ export function ObservatoryExperience() {
           }
         }
 
-        // Update closest pavilion while inside Build zone
-        if (scene.id === "build") {
+        if (scene.id === "work") {
           let bestIdx = 0;
           let bestDist = Infinity;
           PAVILION_POSITIONS.forEach((pv, idx) => {
@@ -137,9 +132,9 @@ export function ObservatoryExperience() {
     );
     window.scrollTo({
       top: progress * maxScroll,
-      behavior: "smooth",
+      behavior: reducedMotion ? "auto" : "smooth",
     });
-  }, []);
+  }, [reducedMotion]);
 
   const handleJumpToScene = useCallback(
     (sceneId: WorldSceneId) => {
@@ -193,9 +188,8 @@ export function ObservatoryExperience() {
     <main
       id="main-content"
       className="relative min-h-screen w-full overflow-x-clip"
-      aria-label="Beyond the Interface — Interactive 3D Portfolio of Zahra Zellazi"
+      aria-label="Beyond the Interface — Architectural 3D Portfolio of Zahra Zellazi"
     >
-      {/* Persistent full-viewport 3D Observatory */}
       <GlassObservatory
         scrollProgressRef={scrollProgressRef}
         pointerRef={pointerRef}
@@ -210,7 +204,6 @@ export function ObservatoryExperience() {
         onOpenProject={handleOpenProject}
       />
 
-      {/* Minimal adaptive HUD */}
       <ObservatoryHUD
         activeSceneId={activeSceneId}
         tone={tone}
@@ -218,7 +211,6 @@ export function ObservatoryExperience() {
         onJumpToScene={handleJumpToScene}
       />
 
-      {/* Integrated editorial HTML overlays */}
       <SceneOverlays
         activeSceneId={activeSceneId}
         activeMilestoneIdx={activeMilestoneIdx}
@@ -230,7 +222,6 @@ export function ObservatoryExperience() {
         onOpenProject={handleOpenProject}
       />
 
-      {/* Accessible dossier drawers */}
       <DetailSheets
         selectedProjectId={selectedProjectId}
         selectedMilestoneId={selectedMilestoneId}
@@ -238,19 +229,19 @@ export function ObservatoryExperience() {
         onOpenProject={handleOpenProject}
       />
 
-      {/* Continuous virtual scroll track (920vh) with semantic landmarks */}
+      {/* Continuous virtual scroll track (940vh) with semantic landmarks */}
       <div
         ref={scrollTrackRef}
-        className="relative z-10 w-full pointer-events-none"
-        style={{ height: "920vh" }}
+        className="pointer-events-none relative z-10 w-full"
+        style={{ height: "940vh" }}
       >
         {WORLD_SCENES.map((scene) => {
-          const spanVh = (scene.range[1] - scene.range[0]) * 920;
+          const spanVh = (scene.range[1] - scene.range[0]) * 940;
           return (
             <section
               key={scene.id}
               id={scene.id}
-              aria-label={`Scene ${scene.index}: ${scene.label}`}
+              aria-label={`Environment ${scene.index}: ${scene.label}`}
               style={{ height: `${spanVh}vh` }}
               className="w-full"
             />

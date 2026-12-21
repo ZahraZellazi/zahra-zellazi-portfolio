@@ -4,8 +4,7 @@ import React, { Component, useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import * as THREE from "three";
 import { AtmosphereRig } from "@/components/world/AtmosphereRig";
-import { ReflectiveFloor } from "@/components/world/ReflectiveFloor";
-import { DataParticles } from "@/components/world/DataParticles";
+import { MuseumShell } from "@/components/world/MuseumShell";
 import { CameraRig } from "@/components/world/CameraRig";
 import { EnterThreshold } from "@/components/world/zones/EnterThreshold";
 import { DiscoverAtrium } from "@/components/world/zones/DiscoverAtrium";
@@ -64,6 +63,7 @@ export function GlassObservatory({
   onOpenProject,
 }: GlassObservatoryProps) {
   const floorMatRef = useRef<THREE.MeshStandardMaterial | null>(null);
+  const wallMatRef = useRef<THREE.MeshStandardMaterial | null>(null);
   const [webglSupported, setWebglSupported] = useState(true);
   const [isVisible, setIsVisible] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
@@ -82,7 +82,6 @@ export function GlassObservatory({
     const onMq = (e: MediaQueryListEvent) => setIsMobile(e.matches);
     mq.addEventListener("change", onMq);
 
-    // Pause WebGL render loop automatically when tab is hidden
     const onVis = () => setIsVisible(!document.hidden);
     document.addEventListener("visibilitychange", onVis);
 
@@ -97,33 +96,34 @@ export function GlassObservatory({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-0 h-screen w-screen"
-      aria-hidden="true"
-    >
+    <div className="fixed inset-0 z-0 h-screen w-screen" aria-hidden="true">
       <WebGLErrorBoundary fallback={<FallbackStage tone={tone} />}>
         <Canvas
           shadows={isMobile ? false : "soft"}
           dpr={[1, 1.5]}
-          camera={{ position: [0, 2.0, 17.5], fov: isMobile ? 46 : 38, near: 0.1, far: 180 }}
+          camera={{
+            position: [0, 2.3, 18.5],
+            fov: isMobile ? 52 : 42,
+            near: 0.1,
+            far: 210,
+          }}
           frameloop={isVisible ? "always" : "never"}
           gl={{
             antialias: true,
             powerPreference: "high-performance",
             toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: 1.04,
+            toneMappingExposure: 1.05,
           }}
           style={{ width: "100%", height: "100%" }}
         >
           <AtmosphereRig
             scrollProgressRef={scrollProgressRef}
             floorMatRef={floorMatRef}
+            wallMatRef={wallMatRef}
           />
-          <ReflectiveFloor floorMatRef={floorMatRef} />
-          <DataParticles
-            count={isMobile ? 850 : 1800}
-            scrollProgressRef={scrollProgressRef}
-          />
+
+          {/* Continuous Museum Architectural Shell */}
+          <MuseumShell wallMatRef={wallMatRef} floorMatRef={floorMatRef} />
 
           <CameraRig
             scrollProgressRef={scrollProgressRef}
@@ -132,9 +132,12 @@ export function GlassObservatory({
             reducedMotion={reducedMotion}
           />
 
-          {/* Six connected architectural zones forming one continuous world */}
-          <EnterThreshold scrollProgressRef={scrollProgressRef} />
-          <DiscoverAtrium />
+          {/* Six Connected Architectural Environments */}
+          <EnterThreshold
+            scrollProgressRef={scrollProgressRef}
+            reducedMotion={reducedMotion}
+          />
+          <DiscoverAtrium reducedMotion={reducedMotion} />
           <JourneyColonnade
             activeMilestoneId={activeMilestoneId}
             onSelectMilestone={onSelectMilestone}
@@ -142,10 +145,12 @@ export function GlassObservatory({
           <ExploreConstellation
             activeDomainId={activeDomainId}
             onSelectDomain={onSelectDomain}
+            reducedMotion={reducedMotion}
           />
           <BuildPavilions
             activeProjectId={activeProjectId}
             onOpenProject={onOpenProject}
+            reducedMotion={reducedMotion}
           />
           <ConnectSanctuary />
         </Canvas>

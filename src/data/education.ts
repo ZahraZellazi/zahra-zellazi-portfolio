@@ -1,0 +1,25 @@
+export const EDUCATION = {
+  institution: "ESPRIT",
+  fullName: "École Supérieure Privée d'Ingénierie et de Technologies",
+  degree: "National Engineering Degree in Information Technology",
+  specialization: "Computer Science Engineering — Data Science & Artificial Intelligence",
+  period: "September 2021 – 2026",
+  grade: "18.5 / 20",
+  honours: "Excellent Honours",
+  location: "Tunisia",
+  highlights: [
+    "Specialized engineering curriculum spanning Machine Learning, Deep Learning, NLP, Computer Vision, Big Data, and Data Engineering.",
+    "Strong software engineering foundation across web development, databases, distributed systems, and cloud/DevOps practices.",
+    "Completed academic research and applied engineering projects including AI-Powered Recruitment, TacTicSense, speech emotion recognition, and medical image classification.",
+  ],
+  relevantCoursework: [
+    "Machine Learning & Deep Learning",
+    "Natural Language Processing & LLMs",
+    "Computer Vision",
+    "Big Data & Distributed Processing",
+    "Data Warehousing & Engineering",
+    "Statistical Analysis & Time Series",
+    "Cloud & MLOps Fundamentals",
+    "Software Engineering & Databases",
+  ],
+};
