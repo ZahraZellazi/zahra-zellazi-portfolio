@@ -14,6 +14,7 @@ import {
   siGitlab,
   siHelm,
   siHuggingface,
+  siJavascript,
   siJupyter,
   siKeras,
   siKubernetes,
@@ -39,6 +40,7 @@ import {
   siScikitlearn,
   siTensorflow,
   siTerraform,
+  siTypescript,
   type SimpleIcon,
 } from "simple-icons";
 import { cn } from "@/lib/utils";
@@ -61,6 +63,8 @@ interface BrandEntry {
 
 const BRAND_MAP: Record<string, BrandEntry> = {
   python: { icon: siPython, color: "#3776AB", darkColor: "#60A5FA" },
+  javascript: { icon: siJavascript, color: "#CA8A04", darkColor: "#FACC15" },
+  typescript: { icon: siTypescript, color: "#2563EB", darkColor: "#60A5FA" },
   r: { icon: siR, color: "#276DC3", darkColor: "#60A5FA" },
   pytorch: { icon: siPytorch, color: "#EE4C2C" },
   tensorflow: { icon: siTensorflow, color: "#FF6F00" },

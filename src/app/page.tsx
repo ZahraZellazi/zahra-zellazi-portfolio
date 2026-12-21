@@ -1,5 +1,5 @@
-import { ImmersivePortfolio } from "@/components/ImmersivePortfolio";
+import { DigitalAtelier } from "@/components/DigitalAtelier";
 
 export default function HomePage() {
-  return <ImmersivePortfolio />;
+  return <DigitalAtelier />;
 }
